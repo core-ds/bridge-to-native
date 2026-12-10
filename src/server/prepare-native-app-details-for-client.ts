@@ -12,6 +12,7 @@ import {
 } from '../query-and-headers-keys';
 import { type NativeParams } from '../types';
 
+import { IOS_APP_ID_ALIASES } from './constants';
 import { extractNativeServiceQueries } from './extract-native-service-queries';
 import { iosAppIdPattern, versionPattern } from './regexp-patterns';
 import { type UniversalRequest } from './types';
@@ -98,7 +99,7 @@ function buildNativeParams(
     if (iosAppIdQuery && iosAppIdPattern.test(iosAppIdQuery)) {
         const [, appIdSubsting] = iosAppIdQuery.match(iosAppIdPattern) as string[]; // кастинг ок — в условии блока регулярка проверена
 
-        nativeParams.iosAppId = appIdSubsting;
+        nativeParams.iosAppId = IOS_APP_ID_ALIASES[appIdSubsting] ?? appIdSubsting;
     }
     // Вторым приоритетом берем iosAppId из cookie
     else if (nativeParamsFromCookie?.iosAppId) {
