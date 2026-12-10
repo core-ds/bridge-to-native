@@ -1,5 +1,5 @@
 import { QUERY_B2N_TITLE } from '../../query-and-headers-keys';
-import { DEEP_LINK_PATTERN } from '../constants';
+import { DEEP_LINK_PATTERN, resolveNativeAppScheme } from '../constants';
 import { type NativeAppTarget, type PdfType } from '../types';
 
 import { appendFromCurrentQueryParamForIos, validateUrl } from './utils';
@@ -31,7 +31,10 @@ export const prepareNativeDeeplinkUrl = (
     { platform, appId }: NativeAppTarget,
     deeplink: string,
 ) => {
-    const nativeUrl = `${appId}://${deeplink.replace(DEEP_LINK_PATTERN, '')}`;
+    const nativeUrl = `${resolveNativeAppScheme(appId)}://${deeplink.replace(
+        DEEP_LINK_PATTERN,
+        '',
+    )}`;
 
     return platform === 'ios' ? appendFromCurrentQueryParamForIos(nativeUrl) : nativeUrl;
 };
@@ -99,6 +102,6 @@ export const preparePdfUrl = (
     }
 
     return appendFromCurrentQueryParamForIos(
-        `${appId}:///dashboard/pdf_viewer?${params.toString()}`,
+        `${resolveNativeAppScheme(appId)}:///dashboard/pdf_viewer?${params.toString()}`,
     );
 };

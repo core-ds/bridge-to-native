@@ -24,6 +24,13 @@ export const NATIVE_FEATURES_FROM_VERSION: NativeFeaturesFromVersion = {
 
 export const FALLBACK_IOS_APP_ID = 'alfabank';
 
+// Схемы NA, которые при сборке native-URL нужно подменять на другие.
+export const NATIVE_APP_SCHEME_ALIASES: Readonly<Record<string, string>> = {
+    arena: 'aarena',
+};
+
+export const resolveNativeAppScheme = (appId: string) => NATIVE_APP_SCHEME_ALIASES[appId] ?? appId;
+
 export const VERSION_TO_IOS_APP_ID = {
     '16.4.0': 'advance',
     '16.2.0': 'aholder',

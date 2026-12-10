@@ -327,6 +327,13 @@ describe('NativeParamsService', () => {
             // @ts-expect-error -- Проверка private метода
             expect(inst.getAppId('aconcierge')).toBe('aconcierge');
         });
+
+        it('should substitute `arena` scheme with `aarena`', () => {
+            const inst = new NativeParamsService();
+
+            // @ts-expect-error -- Проверка private метода
+            expect(inst.getAppId('arena')).toBe('aarena');
+        });
     });
 
     describe('method `readNativeParamsCookie`', () => {

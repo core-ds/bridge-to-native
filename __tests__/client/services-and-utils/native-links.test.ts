@@ -8,6 +8,7 @@ import { type NativeAppTarget } from '../../../src/client/types';
 
 const ANDROID: NativeAppTarget = { platform: 'android', appId: 'alfabank' };
 const IOS: NativeAppTarget = { platform: 'ios', appId: 'aweassist' };
+const IOS_ARENA: NativeAppTarget = { platform: 'ios', appId: 'arena' };
 
 const UNSAFE_LINKS = [
     // eslint-disable-next-line no-script-url -- проверяем, что javascript:-схема отклоняется
@@ -70,6 +71,12 @@ describe('native-links', () => {
         ])('should prepare `%s`', (deeplink, expectedAndroid, expectedIos) => {
             expect(prepareNativeDeeplinkUrl(ANDROID, deeplink)).toBe(expectedAndroid);
             expect(prepareNativeDeeplinkUrl(IOS, deeplink)).toBe(expectedIos);
+        });
+
+        it('should substitute `arena` scheme with `aarena`', () => {
+            expect(prepareNativeDeeplinkUrl(IOS_ARENA, '/pfm')).toBe(
+                'aarena://pfm?fromCurrent=true',
+            );
         });
     });
 
@@ -192,6 +199,12 @@ describe('native-links', () => {
             [ANDROID, '/file.pdf', undefined, undefined, '/file.pdf'],
         ] as const)('should prepare for %o pdf `%s`', (target, url, type, title, expected) => {
             expect(preparePdfUrl(target, url, type, title)).toBe(expected);
+        });
+
+        it('should substitute `arena` scheme with `aarena`', () => {
+            expect(preparePdfUrl(IOS_ARENA, 'https://example.com/file.pdf')).toBe(
+                'aarena:///dashboard/pdf_viewer?type=pdfFile&url=https%3A%2F%2Fexample.com%2Ffile.pdf&fromCurrent=true',
+            );
         });
     });
 });
