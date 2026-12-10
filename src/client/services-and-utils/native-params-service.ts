@@ -76,10 +76,10 @@ export class NativeParamsService {
         }
 
         if (knownIosAppId) {
-            return resolveNativeAppScheme(knownIosAppId, this.environment);
+            return resolveNativeAppScheme(knownIosAppId);
         }
 
-        return resolveNativeAppScheme(this.getApplicationIdByVersion(), this.environment);
+        return resolveNativeAppScheme(this.getApplicationIdByVersion());
     }
 
     private getApplicationIdByVersion() {
