@@ -1,3 +1,8 @@
+# 1.7.0 ([80dc1c7](https://github.com/core-ds/bridge-to-native/commit/80dc1c7)) (10-12-2026)
+## Minor
+
+- Добавлена подмена некорректно приходящей в вебвью схемы приложения для iOS
+
 # 1.6.7 ([bfc0092](https://github.com/core-ds/bridge-to-native/commit/bfc0092)) (26-11-2026)
 ## Patch
 
