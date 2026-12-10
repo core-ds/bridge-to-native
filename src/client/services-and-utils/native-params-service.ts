@@ -1,11 +1,6 @@
 import { COOKIE_KEY_BRIDGE_TO_NATIVE_DATA } from '../../query-and-headers-keys';
 import { type NativeParams } from '../../types';
-import {
-    ANDROID_APP_ID,
-    FALLBACK_IOS_APP_ID,
-    resolveNativeAppScheme,
-    VERSION_TO_IOS_APP_ID,
-} from '../constants';
+import { ANDROID_APP_ID, FALLBACK_IOS_APP_ID, VERSION_TO_IOS_APP_ID } from '../constants';
 import { type Environment, type LogError, type NativeFeatureKey, type Theme } from '../types';
 
 import {
@@ -76,10 +71,10 @@ export class NativeParamsService {
         }
 
         if (knownIosAppId) {
-            return resolveNativeAppScheme(knownIosAppId);
+            return knownIosAppId;
         }
 
-        return resolveNativeAppScheme(this.getApplicationIdByVersion());
+        return this.getApplicationIdByVersion();
     }
 
     private getApplicationIdByVersion() {

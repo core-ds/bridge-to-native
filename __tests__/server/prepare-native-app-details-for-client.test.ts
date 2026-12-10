@@ -152,6 +152,20 @@ describe('prepareNativeAppDetailsForClient', () => {
         );
     });
 
+    it('should substitute `arena` iosAppId with `aarena`', () => {
+        const mockedRequest = {
+            url: 'http://example.com?applicationId=com.arena.app',
+            headers: new Headers(),
+        } as Request;
+
+        prepareNativeAppDetailsForClient(mockedRequest, setResonseHeader);
+
+        expect(setResonseHeader).toBeCalledWith(
+            'Set-Cookie',
+            expect.stringContaining(`iosAppId${ENCODED_PARTS['":"']}aarena`),
+        );
+    });
+
     it('should not set iosAppId if query parameter does not match pattern', () => {
         const mockedRequest = {
             url: 'http://example.com?applicationId=invalid',
